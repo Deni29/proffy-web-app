@@ -10,7 +10,7 @@ import api from '../../services/api';
 import './styles.css';
 
 function TeacherList() {
-  const [teachers, setTeachers] = useState([]);
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
 
   const [subject, setSubject] = useState('');
   const [week_day, setWeekDay] = useState('');

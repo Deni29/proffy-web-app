@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { View, Image, Text, Linking } from 'react-native';
-import { RectButton } from 'react-native-gesture-handler';
-import AsyncStorage from '@react-native-community/async-storage';
+import { View, Image, Text, Linking, Pressable } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import heartOutlineIcon from '../../assets/images/icons/heart-outline.png';
 import unfavoriteIcon from '../../assets/images/icons/unfavorite.png';
@@ -9,6 +8,7 @@ import whatsappIcon from '../../assets/images/icons/whatsapp.png';
 
 import styles from './styles';
 import api from '../../services/api';
+import { updateFavorites } from '../../utils/favorites';
 
 export interface Teacher {
   id: number;
@@ -38,28 +38,11 @@ const TeacherItem: React.FC<TeacherItemProps> = ({ teacher, favorited }) => {
 
   async function handleToggleFavorite() {
     const favorites = await AsyncStorage.getItem('favorites');
-
-    let favoritesArray = [];
-
-    if (favorites) {
-      favoritesArray = JSON.parse(favorites);
-    }
-
-    if (isFavorited) {
-      const favoriteIndex = favoritesArray.findIndex((teacherItem: Teacher) => {
-        return teacherItem.id === teacher.id;
-      });
-
-      favoritesArray.splice(favoriteIndex, 1);
-
-      setIsFavorited(false);
-    } else {
-      favoritesArray.push(teacher);
-
-      setIsFavorited(true);
-    }
-
-    await AsyncStorage.setItem('favorites', JSON.stringify(favoritesArray));
+    const favoritesArray: Teacher[] = favorites ? JSON.parse(favorites) : [];
+    const nextFavorited = !isFavorited;
+    const updated = updateFavorites(favoritesArray, teacher, nextFavorited);
+    await AsyncStorage.setItem('favorites', JSON.stringify(updated));
+    setIsFavorited(nextFavorited);
   }
 
   return (
@@ -85,7 +68,7 @@ const TeacherItem: React.FC<TeacherItemProps> = ({ teacher, favorited }) => {
         </Text>
 
         <View style={styles.buttonsContainer}>
-          <RectButton 
+          <Pressable
             onPress={handleToggleFavorite}
             style={[
               styles.favoriteButton, 
@@ -96,12 +79,12 @@ const TeacherItem: React.FC<TeacherItemProps> = ({ teacher, favorited }) => {
               ? <Image source={unfavoriteIcon} />
               : <Image source={heartOutlineIcon} />
             }
-          </RectButton>
+          </Pressable>
 
-          <RectButton onPress={handleLinkToWhatsapp} style={styles.contactButton}>
+          <Pressable onPress={handleLinkToWhatsapp} style={styles.contactButton}>
             <Image source={whatsappIcon} />
             <Text style={styles.contactButtonText}>Entrar em contato</Text>
-          </RectButton>
+          </Pressable>
         </View>
       </View>
     </View>

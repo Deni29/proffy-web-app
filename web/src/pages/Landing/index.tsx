@@ -20,7 +20,7 @@ function Landing() {
       const { total } = response.data; 
 
       setTotalConnections(total);
-    })
+    }).catch(() => { /* Keep the initial count when the API is unavailable. */ });
   }, []);
 
   return (

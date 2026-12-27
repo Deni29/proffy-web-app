@@ -9,6 +9,7 @@ import './styles.css';
 interface PageHeaderProps {
   title: string;
   description?: string;
+  children?: React.ReactNode;
 }
 
 const PageHeader: React.FC<PageHeaderProps> = (props) => {

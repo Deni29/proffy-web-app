@@ -1,20 +1,22 @@
 import React, { ReactNode } from 'react';
-import { View, Image, Text } from 'react-native';
-import { BorderlessButton } from 'react-native-gesture-handler';
+import { View, Image, Text, Pressable } from 'react-native';
 
 import backIcon from '../../assets/images/icons/back.png';
 import logoImg from '../../assets/images/logo.png';
 
 import styles from './styles';
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../routes/AppStack';
 
 interface PageHeaderProps {
   title: string;
   headerRight?: ReactNode;
+  children?: ReactNode;
 }
 
 const PageHeader: React.FC<PageHeaderProps> = ({ title, headerRight, children }) => {
-  const { navigate } = useNavigation();
+  const { navigate } = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   function handleGoBack() {
     navigate('Landing');
@@ -23,9 +25,9 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, headerRight, children })
   return (
     <View style={styles.container}>
       <View style={styles.topBar}>
-        <BorderlessButton onPress={handleGoBack}>
+        <Pressable onPress={handleGoBack}>
           <Image source={backIcon} resizeMode="contain" />
-        </BorderlessButton>
+        </Pressable>
 
         <Image source={logoImg} resizeMode="contain" />
       </View>
