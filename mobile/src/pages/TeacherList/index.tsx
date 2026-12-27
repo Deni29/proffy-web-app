@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { View, ScrollView, Text, TextInput } from 'react-native';
-import { BorderlessButton, RectButton } from 'react-native-gesture-handler';
+import React, { useState, useCallback } from 'react';
+import { View, ScrollView, Text, TextInput, Pressable } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-community/async-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import PageHeader from '../../components/PageHeader';
 import TeacherItem, { Teacher } from '../../components/TeacherItem';
@@ -13,7 +12,7 @@ import styles from './styles';
 import { useFocusEffect } from '@react-navigation/native';
 
 function TeacherList() {
-  const [teachers, setTeachers] = useState([]);
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [isFiltersVisible, setIsFiltersVisible] = useState(false);
 
@@ -21,7 +20,7 @@ function TeacherList() {
   const [week_day, setWeekDay] = useState('');
   const [time, setTime] = useState('');
 
-  function loadFavorites() {
+  const loadFavorites = useCallback(() => {
     AsyncStorage.getItem('favorites').then(response => {
       if (response) {
         const favoritedTeachers = JSON.parse(response);
@@ -32,11 +31,9 @@ function TeacherList() {
         setFavorites(favoritedTeachersIds);
       }
     });
-  }
+  }, []);
 
-  useFocusEffect(() => {
-    loadFavorites();
-  });
+  useFocusEffect(loadFavorites);
 
   function handleToggleFiltersVisible() {
     setIsFiltersVisible(!isFiltersVisible);
@@ -62,9 +59,9 @@ function TeacherList() {
       <PageHeader 
         title="Proffys disponíveis" 
         headerRight={(
-          <BorderlessButton onPress={handleToggleFiltersVisible}>
+          <Pressable onPress={handleToggleFiltersVisible}>
             <Feather name="filter" size={20} color="#FFF" />
-          </BorderlessButton>
+          </Pressable>
         )}
       >
         { isFiltersVisible && (
@@ -102,9 +99,9 @@ function TeacherList() {
               </View>
             </View>
 
-            <RectButton onPress={handleFiltersSubmit} style={styles.submitButton}>
+            <Pressable onPress={handleFiltersSubmit} style={styles.submitButton}>
               <Text style={styles.submitButtonText}>Filtrar</Text>
-            </RectButton>
+            </Pressable>
           </View>
         )}          
       </PageHeader>

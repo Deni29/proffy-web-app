@@ -5,36 +5,39 @@ import { Ionicons } from '@expo/vector-icons';
 import TeacherList from '../pages/TeacherList';
 import Favorites from '../pages/Favorites';
 
-const { Navigator, Screen } = createBottomTabNavigator();
+type StudyTabParamList = { TeacherList: undefined; Favorites: undefined };
+const { Navigator, Screen } = createBottomTabNavigator<StudyTabParamList>();
 
 function StudyTabs() {
   return (
     <Navigator
-      tabBarOptions={{
-        style: {
+      screenOptions={{
+        headerShown: false,
+        tabBarLabelPosition: "beside-icon",
+        tabBarStyle: {
           elevation: 0,
           shadowOpacity: 0,
           height: 64,
         },
-        tabStyle: {
+        tabBarItemStyle: {
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center'
         },
-        iconStyle: {
+        tabBarIconStyle: {
           flex: 0,
           width: 20,
           height: 20,
         },
-        labelStyle: {
+        tabBarLabelStyle: {
           fontFamily: 'Archivo_700Bold',
           fontSize: 13,
           marginLeft: 16,
         },
-        inactiveBackgroundColor: '#fafafc',
-        activeBackgroundColor: '#ebebf5',
-        inactiveTintColor: '#c1bccc',
-        activeTintColor: '#32264d'
+        tabBarInactiveBackgroundColor: '#fafafc',
+        tabBarActiveBackgroundColor: '#ebebf5',
+        tabBarInactiveTintColor: '#c1bccc',
+        tabBarActiveTintColor: '#32264d'
       }}
     >
       <Screen 
@@ -44,7 +47,7 @@ function StudyTabs() {
           tabBarLabel: 'Proffys',
           tabBarIcon: ({ color, size, focused }) => {
             return (
-              <Ionicons name="ios-easel" size={size} color={focused ? '#8257e5' : color} />
+              <Ionicons name="easel" size={size} color={focused ? '#8257e5' : color} />
             );
           }
         }}
@@ -57,7 +60,7 @@ function StudyTabs() {
           tabBarLabel: 'Favoritos',
           tabBarIcon: ({ color, size, focused }) => {
             return (
-              <Ionicons name="ios-heart" size={size} color={focused ? '#8257e5' : color} />
+              <Ionicons name="heart" size={size} color={focused ? '#8257e5' : color} />
             );
           }
         }}

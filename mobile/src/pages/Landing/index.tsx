@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { View, Image, Text } from 'react-native';
+import { View, Image, Text, Pressable } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { RectButton } from 'react-native-gesture-handler';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../routes/AppStack';
 
 import api from '../../services/api';
 
@@ -13,7 +14,7 @@ import giveClassesIcon from '../../assets/images/icons/give-classes.png';
 import heartIcon from '../../assets/images/icons/heart.png';
 
 function Landing() {
-  const { navigate } = useNavigation();
+  const { navigate } = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [totalConnections, setTotalConnections] = useState(0);
 
   useEffect(() => {
@@ -21,7 +22,7 @@ function Landing() {
       const { total } = response.data; 
 
       setTotalConnections(total);
-    })
+    }).catch(() => { /* Keep the initial count when the API is unavailable. */ });
   }, []);
 
   function handleNavigateToGiveClassesPage() {
@@ -42,23 +43,23 @@ function Landing() {
       </Text>
 
       <View style={styles.buttonsContainer}>
-        <RectButton 
+        <Pressable
           onPress={handleNavigateToStudyPages}
           style={[styles.button, styles.buttonPrimary]}
         >
           <Image source={studyIcon} />
 
           <Text style={styles.buttonText}>Estudar</Text>
-        </RectButton>
+        </Pressable>
 
-        <RectButton 
+        <Pressable
           onPress={handleNavigateToGiveClassesPage} 
           style={[styles.button, styles.buttonSecondary]}
         >
           <Image source={giveClassesIcon} />
 
           <Text style={styles.buttonText}>Dar aulas</Text>
-        </RectButton>
+        </Pressable>
       </View>
 
       <Text style={styles.totalConnections}>

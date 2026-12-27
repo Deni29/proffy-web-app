@@ -1,14 +1,15 @@
 import React from 'react';
-import { View, ImageBackground, Text } from 'react-native';
-import { RectButton } from 'react-native-gesture-handler';
+import { View, ImageBackground, Text, Pressable } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../routes/AppStack';
 
 import giveClassesBgImage from '../../assets/images/give-classes-background.png';
 
 import styles from './styles';
 
 function GiveClasses() {
-  const { goBack } = useNavigation();
+  const { goBack } = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   function handleNavigateBack() {
     goBack();
@@ -27,9 +28,9 @@ function GiveClasses() {
         </Text>
       </ImageBackground>
 
-      <RectButton onPress={handleNavigateBack} style={styles.okButton}>
+      <Pressable onPress={handleNavigateBack} style={styles.okButton}>
         <Text style={styles.okButtonText}>Tudo bem</Text>
-      </RectButton>
+      </Pressable>
     </View>
   );
 }
